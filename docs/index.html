@@ -39,7 +39,8 @@
 <h2>画面</h2>
 <div class="shots">
   <figure><img src="img/title.jpg" alt="タイトルのメニュー画面" loading="lazy"><figcaption>タイトル</figcaption></figure>
-  <figure><img src="img/cutscene.jpg" alt="ムービーの場面の字幕" loading="lazy"><figcaption>ムービーの字幕</figcaption></figure>
+  <figure><img src="img/cutscene.jpg" alt="ゲーム内の場面の字幕" loading="lazy"><figcaption>場面の字幕</figcaption></figure>
+  <figure><img src="img/movie.jpg" alt="オープニングのムービーに出る日本語の字幕" loading="lazy"><figcaption>ムービーの字幕（v1.1）</figcaption></figure>
   <figure><img src="img/tutorial.jpg" alt="プロローグの島とチュートリアルの説明" loading="lazy"><figcaption>チュートリアル</figcaption></figure>
   <figure><img src="img/equip.jpg" alt="装備の画面と品物の説明" loading="lazy"><figcaption>装備</figcaption></figure>
   <figure><img src="img/quest.jpg" alt="クエスト帳の画面" loading="lazy"><figcaption>クエスト帳</figcaption></figure>
@@ -63,12 +64,13 @@
 <h2>訳文を直すには</h2>
 <p>訳文は <code>SpellForceJP</code> フォルダの <code>text_ja.txt</code>（UTF-8）に入っています。
 「番号<code>&lt;TAB&gt;</code>訳文」の形で 1 行に 1 つの文があり、書き換えて保存すると次の起動から反映されます。行を消すと、その文は英語に戻ります。</p>
+<p>ムービー（動画）の字幕は、同じフォルダの <code>movies_ja.txt</code>（UTF-8、「開始ミリ秒<code>&lt;TAB&gt;</code>終了ミリ秒<code>&lt;TAB&gt;</code>字幕」）に入っています。</p>
 
 <h2>遊ぶときの注意</h2>
 <ul>
 <li>キャラクターの名前とセーブの名前は、半角英数字で入力してください。日本語は入力できません。</li>
-<li>声は英語のままです。会話とムービーの場面には日本語の字幕が出ます。</li>
-<li>オープニングなどの動画ファイルのムービーと、絵として描かれた文字は英語のままです。</li>
+<li>声は英語のままです。会話の場面と、オープニング・エンディングのムービーには日本語の字幕が出ます。</li>
+<li>エンドロール（スタッフの名前）と歌だけのムービーには字幕はありません。絵として描かれた文字は英語のままです。</li>
 <li>ロード中に出る進み具合の表示（Creating UserInterface など）とバージョンの表示は英語のままです。</li>
 <li>マルチプレイヤーでは、相手の画面には相手のゲームの言語で表示されます。チャットは半角英数字で入力してください。</li>
 <li>確認した版は Steam 版（バージョン 1.61.10180）です。<code>SpellForce.exe</code> が違う版のときは、何もせずに英語のまま動きます。</li>
@@ -76,6 +78,7 @@
 
 <h2>更新履歴</h2>
 <ul>
+<li>v1.1（2026-12-08）… オープニングとエンディングのムービー（動画）5 本に日本語の字幕を付けました。</li>
 <li>v1.0（2026-12-08）… 最初の公開。</li>
 </ul>
 

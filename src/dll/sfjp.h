@@ -62,6 +62,9 @@ void game_dir(char *out, int n);          /* folder of SpellForce.exe, with trai
 void text_init(void);
 int  euc_lead(const uint8_t *s);
 
+/* ---- moviesub.c ---- */
+void moviesub_init(void);
+
 /* ---- font.c ---- */
 void font_init(void);
 void font_device(void *dev);              /* IDirect3DDevice9* once created */

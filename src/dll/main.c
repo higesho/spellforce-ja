@@ -202,6 +202,7 @@ static void init(void)
     o_GetProcAddress = (FARPROC (WINAPI *)(HMODULE, LPCSTR))iat_hook("KERNEL32.dll", "GetProcAddress", (void *)h_GetProcAddress);
     text_init();
     font_init();
+    moviesub_init();
 }
 
 BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
