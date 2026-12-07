@@ -3,8 +3,8 @@
 1 SFJP "..\build\sfjp_font.ttf"
 
 1 VERSIONINFO
-FILEVERSION 1,1,0,0
-PRODUCTVERSION 1,1,0,0
+FILEVERSION 1,2,0,0
+PRODUCTVERSION 1,2,0,0
 FILEOS 0x40004L
 FILETYPE VFT_DLL
 BEGIN
@@ -15,8 +15,8 @@ BEGIN
       VALUE "CompanyName", "higesho"
       VALUE "ProductName", "スペルフォース 日本語化パッチ（非公式）"
       VALUE "FileDescription", "スペルフォース 日本語化パッチ（非公式）"
-      VALUE "FileVersion", "1.1.0.0"
-      VALUE "ProductVersion", "1.1"
+      VALUE "FileVersion", "1.2.0.0"
+      VALUE "ProductVersion", "1.2"
       VALUE "InternalName", "SpellForce_JP"
       VALUE "OriginalFilename", "dinput8.dll"
       VALUE "Comments", "https://higesho.github.io/spellforce-ja/"
