@@ -10,6 +10,7 @@ Steam 版「SpellForce」シリーズを日本語で遊べるようにする、�
 | --- | --- | --- |
 | スペルフォース（SpellForce - Platinum Edition） | https://higesho.github.io/spellforce-ja/sf1/ | [v1.2](https://github.com/higesho/spellforce-ja/releases/tag/v1.2) の `SpellForce_JP.zip` |
 | スペルフォース2（SpellForce 2 - Anniversary Edition） | https://higesho.github.io/spellforce-ja/sf2/ | [sf2-v1.0](https://github.com/higesho/spellforce-ja/releases/tag/sf2-v1.0) の `SpellForce2_JP.zip` |
+| スペルフォース2 フェイス・イン・デスティニー（SpellForce 2 - Faith in Destiny） | https://higesho.github.io/spellforce-ja/sf2fid/ | [sf2fid-v1.0](https://github.com/higesho/spellforce-ja/releases/tag/sf2fid-v1.0) の `SpellForce2FiD_JP.zip` |
 
 ## スペルフォース
 
@@ -35,9 +36,20 @@ Steam 版「SpellForce」シリーズを日本語で遊べるようにする、�
 
 確認した版: Steam 版（バージョン 2.01 Build #85906）
 
+## スペルフォース2 フェイス・イン・デスティニー
+
+- Steam のストアページ: https://store.steampowered.com/app/65530/
+
+1. `SpellForce2FiD_JP.zip` の中の `dinput8.dll` と `SF2JP` フォルダを、ゲームのフォルダ（`SpellForce2FaithInDestiny.exe` があるフォルダ）に置きます。
+2. いつもどおり Steam から起動します。
+
+訳文とムービーの字幕は、スペルフォース2 と同じ形で `SF2JP	ext_ja.txt` と `SF2JP\movies_ja.txt` に入っています。
+
+確認した版: Steam 版（バージョン 2.28.2124）
+
 ## 外し方
 
-どちらも、ゲームのフォルダから `dinput8.dll` を消せば英語版に戻ります。
+どれも、ゲームのフォルダから `dinput8.dll` を消せば英語版に戻ります。
 ゲームのファイルは書き換えません。配布物には原作のプログラムやデータは入っていません。
 
 ## ご意見・誤訳の報告
@@ -48,4 +60,4 @@ Steam 版「SpellForce」シリーズを日本語で遊べるようにする、�
 
 - 日本語の表示に Noto Serif JP（Copyright 2017-2023 Adobe、SIL Open Font License 1.1）を使っています。
 - SpellForce は THQ Nordic GmbH の商標です。ゲームの画像・文章の権利は原作の権利者にあります。
-- このリポジトリの自作のプログラム（`src/sf1/`、`src/sf2/`）は MIT License です。
+- このリポジトリの自作のプログラム（`src/sf1/`、`src/sf2/`、`src/sf2fid/`）は MIT License です。
