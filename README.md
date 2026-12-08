@@ -9,8 +9,8 @@ Steam 版「SpellForce」シリーズを日本語で遊べるようにする、�
 | タイトル | サイト | ダウンロード |
 | --- | --- | --- |
 | スペルフォース（SpellForce - Platinum Edition） | https://higesho.github.io/spellforce-ja/sf1/ | [v1.2](https://github.com/higesho/spellforce-ja/releases/tag/v1.2) の `SpellForce_JP.zip` |
-| スペルフォース2（SpellForce 2 - Anniversary Edition） | https://higesho.github.io/spellforce-ja/sf2/ | [sf2-v1.0](https://github.com/higesho/spellforce-ja/releases/tag/sf2-v1.0) の `SpellForce2_JP.zip` |
-| スペルフォース2 フェイス・イン・デスティニー（SpellForce 2 - Faith in Destiny） | https://higesho.github.io/spellforce-ja/sf2fid/ | [sf2fid-v1.0](https://github.com/higesho/spellforce-ja/releases/tag/sf2fid-v1.0) の `SpellForce2FiD_JP.zip` |
+| スペルフォース2（SpellForce 2 - Anniversary Edition） | https://higesho.github.io/spellforce-ja/sf2/ | [sf2-v1.1](https://github.com/higesho/spellforce-ja/releases/tag/sf2-v1.1) の `SpellForce2_JP.zip` |
+| スペルフォース2 フェイス・イン・デスティニー（SpellForce 2 - Faith in Destiny） | https://higesho.github.io/spellforce-ja/sf2fid/ | [sf2fid-v1.1](https://github.com/higesho/spellforce-ja/releases/tag/sf2fid-v1.1) の `SpellForce2FiD_JP.zip` |
 
 ## スペルフォース
 
