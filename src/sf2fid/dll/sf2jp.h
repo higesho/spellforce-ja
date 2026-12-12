@@ -24,6 +24,7 @@ void dlog(const char *fmt, ...);
 #endif
 
 void files_init(void);
+void files_late_init(void);
 void wrap_init(void);
 void fonts_init(void);
 void cff_init(void);

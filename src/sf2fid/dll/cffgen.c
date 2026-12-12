@@ -1,7 +1,8 @@
-/* Builds SF2JP\cache\{base,addon1,addon2}\data\english.cff from the game's own
+/* Builds SF2JP\cache\{base,addon1,addon2,dlc}\data\english.cff from the game's own
    english.cff and the translation file SF2JP\text_ja.txt.
    text_ja.txt lines:  KEY<TAB>English<TAB>Japanese   (UTF-8, \n \t \\ escaped)
-   KEY = B|A|C (base/addon1/addon2) + chunk id (hex) + ':' + offset (hex) of the
+   (G = dlc\data\GameData.cff: the DLC avatars' names, same string format)
+   KEY = B|A|C|D (base/addon1/addon2/dlc) + chunk id (hex) + ':' + offset (hex) of the
    [u32 n][UTF-16 n] string inside the inflated chunk, e.g. B235A:0002E.
    A line is applied only when the game's string at that place equals the
    English column, so a changed game file just leaves those strings English. */
@@ -22,7 +23,7 @@ typedef struct {
 static Entry *g_ent;
 static int g_nent, g_loaded;
 static CRITICAL_SECTION g_cs;
-static int g_done[3];
+static int g_done[5];
 
 static int unescape(const char *s, int n, wchar_t **out)
 {
@@ -84,7 +85,7 @@ static void load_text(void)
         if (le > p && le[-1] == '\r') le--;
         t1 = memchr(p, '\t', le - p);
         t2 = t1 ? memchr(t1 + 1, '\t', le - t1 - 1) : NULL;
-        if (*p != '#' && t1 && t2 && t2 + 1 < le && (p[0] == 'B' || p[0] == 'A' || p[0] == 'C') &&
+        if (*p != '#' && t1 && t2 && t2 + 1 < le && (p[0] == 'B' || p[0] == 'A' || p[0] == 'C' || p[0] == 'D' || p[0] == 'G') &&
             sscanf(p + 1, "%x:%x", &e.chunk, &e.off) == 2) {
             e.tag = p[0];
             e.enlen = unescape(t1 + 1, (int)(t2 - t1 - 1), &e.en);
@@ -263,6 +264,8 @@ void cff_prepare(const char *rel)
     if (!_stricmp(rel, "base\\data\\english.cff")) k = 0, tag = 'B';
     else if (!_stricmp(rel, "addon1\\data\\english.cff")) k = 1, tag = 'A';
     else if (!_stricmp(rel, "addon2\\data\\english.cff")) k = 2, tag = 'C';
+    else if (!_stricmp(rel, "dlc\\data\\english.cff")) k = 3, tag = 'D';
+    else if (!_stricmp(rel, "dlc\\data\\GameData.cff")) k = 4, tag = 'G';   /* DLC avatar names */
     else return;
     if (g_done[k]) return;
     EnterCriticalSection(&g_cs);

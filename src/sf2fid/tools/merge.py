@@ -10,7 +10,9 @@ def load():
     out = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'text', 'out', '*.json'))):
         out.update(json.load(open(f, encoding='utf-8')))
-    units = json.load(open(os.path.join(ROOT, 'text', 'units.json'), encoding='utf-8'))
+    units = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'text', 'units*.json'))):   # units.json + units_d.json (DLC)
+        units.update(json.load(open(f, encoding='utf-8')))
     trans, miss = dict(json.load(open(os.path.join(ROOT, 'work', 'reuse.json'), encoding='utf-8'))), 0   # FiD: SF2 translations first
     for rep, u in units.items():
         ja = out.get(rep)
@@ -19,6 +21,9 @@ def load():
             continue
         for k in u['keys']:
             trans[k] = ja
+    for k, v in out.items():   # G: DLC avatar names (GameData.cff), not in units*.json
+        if k[0] == 'G':
+            trans[k] = v
     pf = os.path.join(ROOT, 'text', 'postfix.tsv')   # whole-text replacements after review: old<TAB>new
     if os.path.exists(pf):
         rules = []

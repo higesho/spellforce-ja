@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import cff2, scan
 
 GAME = os.path.join(os.path.dirname(__file__), '..', '..')
-FILES = [('B', 'base'), ('A', 'addon1'), ('C', 'addon2')]
+FILES = [('B', 'base'), ('A', 'addon1'), ('C', 'addon2'), ('D', 'dlc')]
 CHUNK = {0x233a: 'unit ability', 0x234b: 'building name', 0x234c: 'building', 0x234d: 'upgrade',
          0x235a: 'dialogue', 0x234f: 'item (armor)', 0x235b: 'item (weapon)', 0x235c: 'item quality',
          0x235d: 'item suffix', 0x2350: 'item (misc)', 0x2361: 'set item', 0x2351: 'object',
@@ -53,6 +53,14 @@ def units():
                     ctx['next'] = ss[i + 1][1][:300]
                 yield {'k': '%s%04X:%05X' % (tag, c['id'], o), 'en': s, 'ctx': ctx}
                 prev_end = o + 4 + 2 * len(s)
+    # DLC avatar presets: name strings inside dlc/data/GameData.cff chunk 0x2344 (tag G)
+    h, cs = cff2.chunks(os.path.join(GAME, 'dlc', 'data', 'GameData.cff'))
+    for c in cs:
+        if c['id'] != 0x2344:
+            continue
+        for o, s in scan.scan(chunk_data(c)):
+            if len(s) > 1 and s != 'TECH BABA':
+                yield {'k': 'G%04X:%05X' % (c['id'], o), 'en': s, 'ctx': {'type': 'avatar name'}}
 
 
 if __name__ == '__main__':

@@ -173,7 +173,7 @@ static void init(void)
     files_init();
     wrap_init();
     fonts_init();
-    moviesub_init(); itemname_init();
+    moviesub_init(); itemname_init(); files_late_init();
 }
 
 BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)

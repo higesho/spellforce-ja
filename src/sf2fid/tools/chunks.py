@@ -64,26 +64,28 @@ def main():
                 it[f] = u['ctx'][f]
                 units[u['k']][f] = u['ctx'][f]
         (texts if t in ORDERED or not is_name(u) else names).append(it)
-    json.dump(units, open(R + '/text/units.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    pre = sys.argv[2] if len(sys.argv) > 2 else ''   # prefix for an extra set (e.g. 'd' for the DLC): text/units_d.json, chunks dn000/dc000
+    json.dump(units, open(R + '/text/units%s.json' % ('_' + pre if pre else ''), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     gl = load_glossary()
     os.makedirs(R + '/text/chunks', exist_ok=True)
     chunks = []
     for i in range(0, len(names), NAMES_PER):
-        chunks.append(('n%03d' % (i // NAMES_PER), 'names', names[i:i + NAMES_PER]))
+        chunks.append((pre + 'n%03d' % (i // NAMES_PER), 'names', names[i:i + NAMES_PER]))
     cur, size, n, prevconv = [], 0, 0, None
     for it in texts:
         conv = re.sub(r'_\d+(PC)?$|_T\d+.*$', '', it.get('key', it['type']))
         if size >= TEXT_CHARS * 0.8 and conv != prevconv or size >= TEXT_CHARS * 1.3:
-            chunks.append(('c%03d' % n, 'texts', cur))
+            chunks.append((pre + 'c%03d' % n, 'texts', cur))
             n += 1
             cur, size = [], 0
         cur.append(it)
         size += len(it['en'])
         prevconv = conv
     if cur:
-        chunks.append(('c%03d' % n, 'texts', cur))
+        chunks.append((pre + 'c%03d' % n, 'texts', cur))
     for f in os.listdir(R + '/text/chunks'):
-        os.remove(R + '/text/chunks/' + f)
+        if (f.startswith(pre) if pre else not f[0].isalpha() or f[0] in 'nc'):
+            os.remove(R + '/text/chunks/' + f)
     for name, kind, items in chunks:
         json.dump({'name': name, 'kind': kind, 'terms': terms_for(items, gl), 'items': items},
                   open(R + '/text/chunks/%s.json' % name, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

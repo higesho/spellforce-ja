@@ -290,7 +290,7 @@ static HBINK WINAPI h_open(const char *name, unsigned flags)
     g_bink = r; g_mv = NULL; g_cur = -2; g_saved = 0;
     if (flags & 0x00800000) return r;      /* 名前ではなくファイルハンドル */
     for (b = s = name; *s; s++) if (*s == '\\' || *s == '/') b = s + 1;
-    lstrcpyA(nm, StrStrIA(name, "addon2") ? "addon2/" : StrStrIA(name, "addon1") ? "addon1/" : "base/");
+    lstrcpyA(nm, (StrStrIA(name, "dlc\\") || StrStrIA(name, "dlc/")) ? "dlc/" : StrStrIA(name, "addon2") ? "addon2/" : StrStrIA(name, "addon1") ? "addon1/" : "base/");
     for (i = lstrlenA(nm), n = 0; b[n] && b[n] != '.' && i < 63; n++) nm[i++] = b[n];
     nm[i] = 0;
     for (i = 0; i < g_nmovies; i++)

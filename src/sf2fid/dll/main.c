@@ -138,6 +138,7 @@ static void late_init(void)
     wrap_init();
     fonts_init();
     itemname_init();
+    files_late_init();
 }
 static IDirect3D9 *WINAPI h_Direct3DCreate9(UINT v)
 {
